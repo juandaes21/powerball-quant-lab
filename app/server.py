@@ -13,9 +13,9 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from app import data,engine,advanced
+from app import data,engine,advanced,physical_bias
 
-app=FastAPI(title='Powerball Quant Lab',version='3.0.0',description='Research-only models for Australia Powerball.')
+app=FastAPI(title='Powerball Quant Lab',version='4.0.0',description='Research-only models for Australia Powerball.')
 ROOT=Path(__file__).resolve().parent
 LEDGER_FILE=data.LEDGER_FILE
 app.add_middleware(GZipMiddleware, minimum_size=1024)
@@ -24,6 +24,10 @@ ledger_mutex=Lock()
 @lru_cache(maxsize=4)
 def computed_edge(size:int,mtime:int):
     return advanced.edge_report(draws())
+
+@lru_cache(maxsize=4)
+def computed_physical(size:int,mtime:int,meta_mtime:int):
+    return physical_bias.report(draws(),reps=1200,seed=731)
 app.mount('/static',StaticFiles(directory=str(ROOT/'static')),name='static')
 
 def check_write_access(request:Request):
@@ -229,3 +233,18 @@ def export_edge():
 def pairs(req:PairRequest,_access=Depends(check_write_access)):
     try:return advanced.pair_scan(draws(),req.reps,req.seed)
     except ValueError as exc:raise HTTPException(400,str(exc))
+
+
+@app.get('/api/physical')
+def physical_audit():
+    """Read-only audit; responds even if machine data are missing."""
+    data.ensure_data_file()
+    st=data.DATA_FILE.stat()
+    metadata_file=Path(os.getenv('POWERBALL_PHYSICAL_METADATA_FILE', str(data.ROOT/'data'/'physical_metadata.csv')))
+    metadata_stamp=metadata_file.stat().st_mtime_ns if metadata_file.exists() else 0
+    try: return computed_physical(st.st_size,st.st_mtime_ns,metadata_stamp)
+    except ValueError as exc: raise HTTPException(400,str(exc))
+
+@app.get('/api/physical/template')
+def physical_metadata_template():
+    return FileResponse(data.ROOT/'data'/'physical_metadata.csv',filename='powerball_evidencia_fisica_template.csv',media_type='text/csv')

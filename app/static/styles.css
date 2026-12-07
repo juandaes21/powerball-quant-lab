@@ -19,3 +19,16 @@
 @media(max-width:1050px){.edge-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:770px){.edge-forest .forest-row{grid-template-columns:150px minmax(90px,1fr) 80px}.edge-forest .forest-name{font-size:10px}.edge-forest .forest-number{font-size:10px}.heatbox{min-height:46px}.heatbox strong{font-size:13px}.heatbox span{font-size:9px}.edge-heatmap.pb{grid-template-columns:repeat(5,minmax(0,1fr))}.calibration-row{grid-template-columns:54px 1fr;gap:7px}.calibration-row>span{grid-column:2;text-align:left}}@media(max-width:500px){.edge-kpis{grid-template-columns:1fr 1fr;gap:8px}.edge-kpi{padding:12px}.edge-kpi strong{font-size:17px}.edge-heatmap.main{grid-template-columns:repeat(5,minmax(0,1fr))}.edge-forest .forest-row{grid-template-columns:110px minmax(90px,1fr) 75px;gap:4px}.edge-forest .forest-name{font-size:9px}}
 
 .edge-ticketpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.edge-ticket{border-radius:12px;border:1px solid #345365;background:linear-gradient(120deg,#162637,#172b33);padding:17px}.edge-ticket>span{color:var(--mint);font-weight:700;font-size:12px;display:block;margin-bottom:15px}.edge-ticket>small{color:#aabfcb;display:block;margin-top:12px}@media(max-width:760px){.edge-ticketpair{grid-template-columns:1fr}}
+
+/* V4 · mechanical bias diagnostics */
+.physical-kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px;margin-bottom:16px}
+.physical-kpis .panel{min-width:0}
+.physical-kpis strong{font-size:clamp(17px,2.1vw,25px);font-variant-numeric:tabular-nums}
+.physical-evidence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:15px 0}
+.physical-evidence-row{padding:15px;background:#182b3b;border:1px solid #314658;border-radius:9px;display:flex;flex-direction:column;gap:8px}
+.physical-evidence-row span{font-size:11px;color:#9ab5c4}
+.physical-evidence-row b{font-size:17px;font-variant-numeric:tabular-nums}
+.physical-evidence-row small{font-size:10px;color:#829da8}
+#phys-limits{white-space:pre-line;line-height:1.8}
+@media(max-width:900px){.physical-kpis,.physical-evidence{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.physical-kpis,.physical-evidence{grid-template-columns:1fr 1fr}.physical-evidence-row{padding:10px}.physical-kpis strong{font-size:18px}}

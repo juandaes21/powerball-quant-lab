@@ -14,7 +14,7 @@
     <div class="topright"><span class="status" id="connection">● Conectando Python</span><span class="tiny pill">AUSTRALIA · 7/35 + 1/20</span></div>
   </header>
   <section class="hero">
-    <div class="eyebrow">RESEARCH TERMINAL <span class="microline"></span> v3.0 / PYTHON ENGINE · 2018–2026</div>
+    <div class="eyebrow">RESEARCH TERMINAL <span class="microline"></span> v4.0 / PYTHON ENGINE · 2018–2026</div>
     <div class="hero-grid">
       <div><h1>¿Hay una señal real<br><em>en el azar?</em></h1>
       <p>Analiza sorteos históricos, confronta distribuciones y valida hipótesis fuera de muestra. No basta con encontrar patrones: el objetivo es probar si anticipan algo.</p></div>
@@ -35,7 +35,8 @@
     <button class="tab" data-page="simulation">04 <b>Monte Carlo</b></button>
     <button class="tab" data-page="combinations">05 <b>Combinaciones</b></button>
     <button class="tab" data-page="edge">06 <b>Predictive Edge</b></button>
-    <button class="tab" data-page="data">07 <b>Datos</b></button>
+    <button class="tab" data-page="physical">07 <b>Sesgo físico</b></button>
+    <button class="tab" data-page="data">08 <b>Datos</b></button>
   </nav>
 
   <main>
@@ -155,9 +156,36 @@
         <p class="disclaimer">Ninguna cifra en este panel modifica la probabilidad legal/teórica del jackpot para un sorteo justo. Datos 2018–2026 sujetos a cotejo registro por registro contra el operador oficial.</p></article>
     </section>
 
+    <section id="page-physical" class="page">
+      <div class="section-head"><div><div class="eyebrow">07 / AUDITORÍA DE MECANISMO</div><h2>¿Existen sesgos físicos medibles?</h2><p>Distinguimos frecuencias observadas de evidencia sobre una máquina o un lote de bolas. Calculamos un modelo nulo que extrae 7 bolas sin reemplazo.</p></div><button class="outline" id="physical-reload">↻ Recalcular auditoría</button></div>
+      <div class="notice"><span class="notice-icon">i</span><span><strong>Advertencia de procedencia:</strong> los siete números de la base se almacenaron ordenados de menor a mayor. Ese orden NO es la secuencia física de extracción. No se puede inferir posición, máquina, lote o peso de las bolas desde una combinación ordenada.</span></div>
+      <div class="splitstats physical-kpis">
+        <div class="panel"><span class="stat-label">SORTEOS ANALIZADOS</span><strong id="phys-n">—</strong><small id="phys-date">Histórico local</small></div>
+        <div class="panel"><span class="stat-label">PRUEBA GLOBAL · PRINCIPALES</span><strong id="phys-main-p">—</strong><small>p-valor Monte Carlo</small></div>
+        <div class="panel"><span class="stat-label">POWERBALL · PRUEBA GLOBAL</span><strong id="phys-pb-p">—</strong><small>p-valor Monte Carlo</small></div>
+        <div class="panel"><span class="stat-label">MÁXIMO ENTRE LOS 55 NÚMEROS</span><strong id="phys-max-p">—</strong><small>p-valor familiar conjunto</small></div>
+      </div>
+      <div id="phys-conclusion" class="interpretation" role="status">Cargando auditoría…</div>
+      <div class="panelset lower">
+        <article class="panel"><div class="panel-head"><div><h3>35 números principales · observado vs esperado</h3><p>Frecuencia por número; probabilidad marginal uniforme del 20%</p></div></div><div id="phys-main-chart" class="frequency-chart"></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>20 Powerballs · observado vs esperado</h3><p>Frecuencia esperada del 5%</p></div></div><div id="phys-pb-chart" class="frequency-chart slim"></div></article>
+      </div>
+      <article class="panel"><h3>Las 12 mayores desviaciones individuales</h3><p class="subline">Seleccionadas por |z| absoluto para descripción. Los p-valores se corrigen por examinar 55 números de las dos familias.</p><div class="table-scroll"><table><thead><tr><th>Familia / número</th><th>Observado</th><th>Esperado</th><th>Desviación (pp)</th><th>p individual</th><th>p Bonferroni ×55</th></tr></thead><tbody id="phys-extremes"></tbody></table></div></article>
+      <div class="panelset lower">
+        <article class="panel"><h3>Estabilidad temporal · mitad contra mitad</h3><p class="subline">Corte cronológico fijado antes del análisis. Permuta sorteos completos preservando sus 7 números y la Powerball.</p><div id="phys-temporal" class="interpretation">—</div></article>
+        <article class="panel"><h3>Pronóstico fuera de muestra: sesgo estacionario</h3><p class="subline">K=100 fijo, actualización secuencial y comparación con uniforme. Una mejora retrospectiva aislada no prueba una ventaja futura.</p><div id="phys-holdout" class="interpretation">—</div></article>
+      </div>
+      <article class="panel">
+        <div class="panel-head"><div><h3>Auditoría de evidencia física</h3><p>Disponibilidad de datos trazables por sorteo</p></div><a class="linkbtn" href="/api/physical/template">↓ Plantilla CSV</a></div>
+        <div class="physical-evidence" id="phys-evidence"></div>
+        <p class="disclaimer">La plantilla exige fecha, número de sorteo, fuente https:// y responsable de verificación. El orden real debe coincidir con los números oficiales. En la demo pública los datos físicos son de solo lectura: la plantilla se completa fuera de la aplicación y un administrador la incorpora al proyecto tras verificar su procedencia. No se han inferido identidades de máquinas a partir de frecuencias.</p>
+      </article>
+      <article class="panel"><h3>Método y límites</h3><div id="phys-limits" class="micro-note">—</div><p class="subline">Fuente normativa: <a href="https://www.lotterywest.wa.gov.au/games/powerball" target="_blank" rel="noopener">Lotterywest · reglas 7/35 + 1/20</a>. La base de este proyecto procede de un archivo secundario y requiere cotejo completo. El análisis no modifica la probabilidad teórica de cada boleto bajo un sorteo justo.</p></article>
+    </section>
+
     <section id="page-data" class="page">
       <div id="storage-warning" class="fixed-warning" style="display:none"></div>
-      <div class="section-head"><div><div class="eyebrow">07 / FUENTES Y ACTUALIZACIÓN</div><h2>Base histórica verificable</h2><p>Histórico importado desde abril de 2018. Los registros se validan y no se reemplazan ante conflictos.</p></div></div>
+      <div class="section-head"><div><div class="eyebrow">08 / FUENTES Y ACTUALIZACIÓN</div><h2>Base histórica verificable</h2><p>Histórico importado desde abril de 2018. Los registros se validan y no se reemplazan ante conflictos.</p></div></div>
       <label class="field" style="max-width:400px;margin-bottom:16px">Token de administración (si está configurado en el servidor)<input id="admin-token" type="password" placeholder="Opcional en ejecución local" autocomplete="off" style="background:var(--panel2);color:white;border:1px solid #405266;border-radius:9px;padding:11px"></label><div class="panelset"><article class="panel"><h3>Actualizar archivos desde la web</h3><p class="subline">Intenta leer los archivos públicos anuales de Powerball Australia. Requiere internet desde el servidor y que el formato del sitio siga siendo compatible.</p><div class="fields"><label class="field">Desde el año <select id="update-from"><option value="2018">2018 · inicio formato vigente</option><option value="2022">2022</option><option value="2024">2024</option><option value="2026">2026</option></select></label><button id="update-data" class="primary">↻ Actualizar históricos</button></div><pre id="update-log" class="log">Todavía no se ha intentado la actualización.</pre></article>
         <article class="panel"><h3>Importar datos de otra fuente</h3><p class="subline">Importa un CSV con las columnas <code>draw,date,n1,n2,n3,n4,n5,n6,n7,powerball</code>. Se validan rango, fechas, duplicados y reglas desde abril de 2018.</p><label class="upload" for="csv-upload">↑ Elegir archivo CSV <input type="file" id="csv-upload" accept=".csv,text/csv"></label><button id="upload-data" class="outline">Validar e importar</button><p id="upload-log" class="micro-note"></p><a href="/api/download" class="linkbtn">↓ Descargar base actual</a></article></div>
       <div class="panel"><h3>Auditoría técnica del histórico</h3><div id="audit-info" class="micro-note">Cargando auditoría…</div></div><div class="panel"><h3>Fuentes y limitaciones</h3><p class="subline"><a href="https://www.lotterywest.wa.gov.au/lotterywest/media-centre/powerball-to-deliver-more-winners-and-bigger-jackpots" target="_blank" rel="noopener">Lotterywest</a> documenta el cambio de reglas del 19 de abril de 2018. Los datos incorporados se transcribieron de archivos secundarios de <a href="https://www.powerball.net/australia/archive/2026" target="_blank" rel="noopener">Powerball.net, archivo de resultados</a>. No se verificó cada registro contra el operador oficial; se recomienda cotejar antes de decisiones económicas. El último sorteo en la base es <b id="source-last">08-10-2026</b> y puede quedar desactualizado. Los archivos remotos pueden cambiar y el servidor puede no tener internet; por eso existe la importación CSV. Los archivos públicos históricos se usan para investigación descriptiva, no como garantía de futuros resultados.</p></div>

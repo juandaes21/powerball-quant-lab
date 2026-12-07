@@ -113,3 +113,19 @@ La versión empacada superó **23 pruebas** en este entorno. La interfaz tambié
 ## Publicación en Render
 
 La configuración verificada para Render está en [`DEPLOY_RENDER.md`](DEPLOY_RENDER.md) y `render.yaml`. El plan gratuito es demostrativo, de solo lectura. Para persistencia, usa disco en un servicio de pago y `POWERBALL_STORAGE_DIR`.
+
+## V4 — Auditoría exploratoria de sesgo físico
+
+La pestaña **Sesgo físico** (`/api/physical`) compara las 443 extracciones que contiene la base distribuida con el mecanismo justo: 7 de 35 **sin reemplazo** más una Powerball 1 de 20. El módulo no deduce que exista un defecto físico ni propone combinaciones ganadoras.
+
+- Frecuencias, bandas Wilson individuales y p-valores binomiales individuales (con corrección Bonferroni para 55 números).
+- Pruebas globales Monte Carlo recalibradas con el mecanismo correcto (1.200 réplicas, semilla declarada).
+- Corrección familiar mediante máximo |z| entre 35 principales + 20 Powerballs.
+- Comparación cronológica con corte fijo a la mitad, mediante permutación de sorteos enteros.
+- Backtest estacionario prequential con K=100 fijo frente a la referencia uniforme; holdout más reciente 2026 (parcial).
+- Estado explícito de datos adicionales de máquina, lote y **orden real**. No se trata el orden creciente de los archivos como orden de extracción.
+- Plantilla descargable en `/api/physical/template`. Puede colocarse como `data/physical_metadata.csv`, o con la variable `POWERBALL_PHYSICAL_METADATA_FILE`. Las filas requieren `draw,date,machine_id,ball_set_id,draw_order,source_url,verified_by`. Un `draw_order` debe estar separado por espacios y contener exactamente los siete números oficiales. El campo `verified_by` es una declaración de un revisor, **no una garantía automática de autenticidad**. Ningún número de máquina ni orden se infiere sin evidencia. Un error invalida la cobertura reportada.
+
+La primera versión verifica la presencia y coherencia de metadatos, pero **NO estima todavía distribuciones condicionadas a cada máquina, lote o posición**. Estas pruebas deben desarrollarse solo cuando exista una muestra suficientemente grande y verificada. El modo público en Render sigue sin escritura; el CSV complementario se agrega mediante una actualización revisada del repositorio, no mediante una carga anónima.
+
+La base viene congelada hasta el **8 de octubre de 2026**; el dashboard señala las fechas realmente analizadas, y no presume haber actualizado sorteos posteriores.
