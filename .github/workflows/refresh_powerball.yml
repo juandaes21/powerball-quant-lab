@@ -33,7 +33,7 @@ jobs:
       - name: Probar reglas y parser oficial
         run: python -m pytest -q tests/test_refresh.py
       - name: Verificar CSV del operador y actualizar
-        run: python scripts/refresh_results.py
+        run: python -m scripts.refresh_results
       - name: Commit sólo de nuevos sorteos
         run: |
           if git diff --quiet -- data/powerball_australia.csv; then
