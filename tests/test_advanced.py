@@ -14,8 +14,8 @@ HIST=data.load_draws()
 def test_candidate_probabilities_are_normalized():
     y,pb=engine.arrays(HIST)
     q,r=advanced.build_forecasts(y,pb)
-    assert q.shape==(444,len(advanced.CANDIDATES),35)
-    assert r.shape==(444,len(advanced.CANDIDATES),20)
+    assert q.shape==(452,len(advanced.CANDIDATES),35)
+    assert r.shape==(452,len(advanced.CANDIDATES),20)
     assert (q>=0).all() and (q<=1).all()
     assert (r>=0).all() and (r<=1).all()
     assert np.allclose(q.sum(axis=2),7)
@@ -41,7 +41,7 @@ def test_no_access_to_a_future_draw():
 def test_v3_validation_cannot_see_holdout():
     y,pb=engine.arrays(HIST)
     yr,ty,vi,ti=advanced._years(HIST)
-    assert (yr,ty,len(vi),len(ti))==(2025,2026,52,41)
+    assert (yr,ty,len(vi),len(ti))==(2025,2026,52,49)
     q,p=advanced.build_forecasts(y,pb)
     a=advanced.tuned_ensemble(y,pb,q,p,vi)
     changed=y.copy(); bp=pb.copy()
@@ -70,17 +70,17 @@ def test_dynamic_weights_react_only_to_previous_losses():
 def test_edge_report_outputs_valid_analysis():
     r=advanced.edge_report(HIST,seed=10,bootstrap=300)
     assert r['legacy_selected']['main']=='win13_k100'
-    assert r['test_draws']==41
+    assert r['test_draws']==49
     assert len(r['rows'])==5
-    assert len(r['timeline'])==41
+    assert len(r['timeline'])==49
     assert len(r['main_forecast'])==35 and len(r['pb_forecast'])==20
     assert np.isclose(sum(a['ensemble'] for a in r['main_forecast']),7)
     assert np.isclose(sum(a['ensemble'] for a in r['pb_forecast']),1)
-    assert sum(v['n'] for v in r['calibration'])==41*35
+    assert sum(v['n'] for v in r['calibration'])==49*35
     for row in r['rows'][1:]:
         assert np.isfinite(row['brier_ci']['simultaneous_ci95']).all()
         assert np.isfinite(row['pb_ci']['simultaneous_ci95']).all()
-    assert r['forecast_for']=={'draw':1587,'date':'2026-10-15'}
+    assert r['forecast_for']=={'draw':1595,'date':'2026-12-10'}
 
 
 def test_regime_scan_respects_permuted_draws_and_is_reproducible():

@@ -1,4 +1,4 @@
-# Powerball Quant Lab — v3.0
+# Powerball Quant Lab — v4.1
 
 Aplicación local de investigación probabilística de **Powerball Australia**, construida con **Python, NumPy, SciPy y FastAPI**, y un dashboard web (HTML/CSS/JavaScript). No se necesita una cuenta ni una API de pago.
 
@@ -45,7 +45,7 @@ El ledger proporciona trazabilidad local, **no un sello criptográfico de tiempo
 
 ## Datos históricos
 
-El CSV empaquetado incluye **443 sorteos**, desde el #1144 (2018-04-19) hasta el #1586 (2026-10-08). Fuente secundaria: [archivo Powerball Australia de Powerball.net](https://www.powerball.net/australia/archive/2026). Se validan rangos, fechas, jueves, duplicados y continuidad de numeración. **No se han cotejado de forma independiente los 443 registros uno por uno con el operador oficial**. Ver `data/SOURCES.md` y la pestaña Datos.
+El CSV empaquetado incluye **451 sorteos**, desde el #1144 (2018-04-19) hasta el #1594 (2026-12-03). Fuente secundaria: [archivo Powerball Australia de Powerball.net](https://www.powerball.net/australia/archive/2026). Se validan rangos, fechas, jueves, duplicados y continuidad de numeración. **No se han cotejado de forma independiente los 443 registros uno por uno con el operador oficial**. Ver `data/SOURCES.md` y la pestaña Datos.
 
 Al importar registros nuevos: los conflictos se rechazan sin sobrescribir; la interfaz recalcula al recargar. Mientras un año nuevo tenga menos de diez sorteos, el último año de prueba completo elegible se mantiene para evitar que el dashboard falle en enero.
 
@@ -54,7 +54,7 @@ Al importar registros nuevos: los conflictos se rechazan sin sobrescribir; la in
 - Para cada sorteo `t`, las probabilidades usan solamente los sorteos con índice anterior a `t`.
 - El antepenúltimo año y los anteriores sirven como historial. El penúltimo año (`2025` en el conjunto actual) sirve para elegir parámetros del ensemble y el mejor modelo legado. El último (`2026`) se usa exclusivamente para prueba.
 - Las pérdidas observadas del año de prueba pueden alimentar la **actualización online para pronósticos posteriores** del mismo año, pero nunca cambian los hiperparámetros seleccionados con validación.
-- Los IC del test son exploratorios, obtenidos por bootstrap circular pareado de bloques de cuatro semanas. La muestra actual de 2026 contiene solo 41 sorteos: no permite concluir ventaja económica.
+- Los IC del test son exploratorios, obtenidos por bootstrap circular pareado de bloques de cuatro semanas. La muestra actual de 2026 contiene 49 sorteos: no permite concluir ventaja económica.
 - El contraste de cambios de régimen permuta sorteos completos y corrige la búsqueda entre muchos cortes. Es una prueba de **estabilidad temporal**, no una prueba global de sorteo justo; esta última ya está en `Pruebas estadísticas`.
 - Las pruebas placebo repiten **la selección del ensemble** y la selección de la mejor entre tres familias avanzadas en el holdout. No corrigen la búsqueda histórica de hipótesis previa.
 
@@ -116,7 +116,7 @@ La configuración verificada para Render está en [`DEPLOY_RENDER.md`](DEPLOY_RE
 
 ## V4 — Auditoría exploratoria de sesgo físico
 
-La pestaña **Sesgo físico** (`/api/physical`) compara las 443 extracciones que contiene la base distribuida con el mecanismo justo: 7 de 35 **sin reemplazo** más una Powerball 1 de 20. El módulo no deduce que exista un defecto físico ni propone combinaciones ganadoras.
+La pestaña **Sesgo físico** (`/api/physical`) compara las 451 extracciones que contiene la base distribuida con el mecanismo justo: 7 de 35 **sin reemplazo** más una Powerball 1 de 20. El módulo no deduce que exista un defecto físico ni propone combinaciones ganadoras.
 
 - Frecuencias, bandas Wilson individuales y p-valores binomiales individuales (con corrección Bonferroni para 55 números).
 - Pruebas globales Monte Carlo recalibradas con el mecanismo correcto (1.200 réplicas, semilla declarada).

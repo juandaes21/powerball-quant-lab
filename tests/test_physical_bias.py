@@ -12,11 +12,11 @@ HIST=data.load_draws()
 
 def test_valid_frequencies_and_probability_marginals():
     r=physical_bias.report(HIST,reps=120,seed=11)
-    assert r['draws']==len(HIST)==443
+    assert r['draws']==len(HIST)==451
     assert len(r['frequencies']['main'])==35
     assert len(r['frequencies']['powerball'])==20
-    assert sum(x['observed'] for x in r['frequencies']['main'])==443*7
-    assert sum(x['observed'] for x in r['frequencies']['powerball'])==443
+    assert sum(x['observed'] for x in r['frequencies']['main'])==451*7
+    assert sum(x['observed'] for x in r['frequencies']['powerball'])==451
     assert all(0<x['p_raw']<=1 for x in r['frequencies']['main'])
     assert all(x['p_bonferroni_55']>=x['p_raw'] for x in r['frequencies']['main'])
     assert all(0<r['global_tests'][k]<=1 for k in ('main_p_mc','powerball_p_mc','max_z_p_familywise_55'))

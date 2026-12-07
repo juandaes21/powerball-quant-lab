@@ -11,8 +11,8 @@ HIST=data.load_draws()
 
 
 def test_historical_integrity():
-    assert len(HIST)==443
-    assert HIST[0]['draw']==1144 and HIST[-1]['draw']==1586
+    assert len(HIST)==451
+    assert HIST[0]['draw']==1144 and HIST[-1]['draw']==1594
     assert all(HIST[i]['draw']+1==HIST[i+1]['draw'] for i in range(len(HIST)-1))
     assert all(len(set(d['main']))==7 for d in HIST)
 
@@ -49,7 +49,7 @@ def test_no_future_data_leakage():
 def test_walk_forward_selection_metrics():
     b=engine.backtest(HIST,bootstrap=200)
     assert b['years']=={'validation':2025,'test':2026}
-    assert b['counts']=={'validation':52,'test':41}
+    assert b['counts']=={'validation':52,'test':49}
     assert b['selected_main']==min(engine.MODELS,key=lambda k:b['validation'][k]['brier'])
     assert b['selected_pb']==min(engine.MODELS,key=lambda k:b['validation'][k]['pb_logloss'])
     assert np.isclose(b['test']['uniform']['brier'],.16)
@@ -84,7 +84,7 @@ def test_valid_archive_parser_and_premodern_rejection():
 
 def test_merging_conflicts():
     rows,created=data.merge_draws(HIST,HIST[:5])
-    assert created==0 and len(rows)==443
+    assert created==0 and len(rows)==451
     x=dict(HIST[0]);x['powerball']=x['powerball']+1
     with pytest.raises(ValueError):data.merge_draws(HIST,[x])
 
@@ -93,8 +93,8 @@ def test_fastapi_endpoints():
     client=TestClient(app)
     assert client.get('/').status_code==200
     assert client.get('/static/app.js').status_code==200
-    assert client.get('/api/health').json()['draws']==443
-    assert client.get('/api/overview').json()['n']==443
+    assert client.get('/api/health').json()['draws']==451
+    assert client.get('/api/overview').json()['n']==451
     assert client.get('/api/ranking?model=uniform').json()['top_pb']==1
     r=client.post('/api/simulate',json={'ticket':[1,2,3,4,5,6,7],'powerball':11,'n':100,'seed':4})
     assert r.status_code==200 and r.json()['n']==100
@@ -105,7 +105,7 @@ def test_fastapi_endpoints():
 def test_comparison_all_models_and_cis():
     result=engine.compare_all_models(HIST,bootstrap=750,seed=77)
     assert (result['validation_year'],result['test_year'])==(2025,2026)
-    assert result['test_draws']==41
+    assert result['test_draws']==49
     for metric in ('brier','pb_logloss'):
         rows=result['metrics'][metric]
         assert len(rows)==17

@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from app import data,engine,advanced,physical_bias
 
-app=FastAPI(title='Powerball Quant Lab',version='4.0.0',description='Research-only models for Australia Powerball.')
+app=FastAPI(title='Powerball Quant Lab',version='4.1.0',description='Research-only models for Australia Powerball.')
 ROOT=Path(__file__).resolve().parent
 LEDGER_FILE=data.LEDGER_FILE
 app.add_middleware(GZipMiddleware, minimum_size=1024)
@@ -89,7 +89,7 @@ def meta():
             'models':{key:entry[0] for key,entry in engine.MODELS.items()},
             'advanced_models':advanced.LABELS,
             'jackpot_odds':engine.JACKPOT_ODDS,
-            'source':'Powerball.net / Australia, archivos 2018–2026; fuente secundaria contrastable',
+            'source':'Archivo histórico secundario; ampliado hasta 2026-12-03 con contrastes independientes. Actualización futura: Lotterywest CSV',
             'rules':'Powerball Australia, formato vigente desde sorteo 1144 · 2018-04-19',
             'storage':('persistent_directory' if data.STORAGE_DIR else ('ephemeral' if os.getenv('RENDER') else 'local')),
             'read_only':os.getenv('POWERBALL_READ_ONLY','').lower() in ('1','true','yes')}
